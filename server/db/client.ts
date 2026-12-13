@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PGlite } from '@electric-sql/pglite';
 import pg from 'pg';
+import { SCHEMA_SQL } from './schema.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -76,12 +77,25 @@ export async function createDatabaseClient(options?: {
     };
   }
 
-  const dataDir = options?.pgDataDir ?? process.env.PGDATA_DIR ?? path.resolve(process.cwd(), 'data/pgdata');
-  if (dataDir !== ':memory:' && !dataDir.startsWith('memory://')) {
-    fs.mkdirSync(dataDir, { recursive: true });
-  }
+  const defaultDataDir = process.env.VERCEL
+    ? '/tmp/novamart-pgdata'
+    : path.resolve(process.cwd(), 'data/pgdata');
+  const dataDir = options?.pgDataDir ?? process.env.PGDATA_DIR ?? defaultDataDir;
 
-  const pglite = dataDir === ':memory:' ? new PGlite() : new PGlite(dataDir);
+  let pglite: PGlite;
+  if (dataDir === ':memory:' || dataDir.startsWith('memory://')) {
+    pglite = new PGlite();
+  } else {
+    try {
+      fs.mkdirSync(dataDir, { recursive: true });
+      pglite = new PGlite(dataDir);
+      await pglite.waitReady;
+    } catch {
+      // Fallback to in-memory PGlite if ephemeral filesystem is restricted
+      pglite = new PGlite();
+      await pglite.waitReady;
+    }
+  }
   await pglite.waitReady;
 
   return {
@@ -116,7 +130,11 @@ export async function createDatabaseClient(options?: {
 export async function initializeSchema(db: DatabaseClient): Promise<void> {
   const localSchemaPath = path.resolve(__dirname, 'schema.sql');
   const fallbackSchemaPath = path.resolve(process.cwd(), 'server/db/schema.sql');
-  const schemaPath = fs.existsSync(localSchemaPath) ? localSchemaPath : fallbackSchemaPath;
-  const sql = fs.readFileSync(schemaPath, 'utf-8');
+  const schemaPath = fs.existsSync(localSchemaPath)
+    ? localSchemaPath
+    : fs.existsSync(fallbackSchemaPath)
+      ? fallbackSchemaPath
+      : null;
+  const sql = schemaPath ? fs.readFileSync(schemaPath, 'utf-8') : SCHEMA_SQL;
   await db.exec(sql);
 }
