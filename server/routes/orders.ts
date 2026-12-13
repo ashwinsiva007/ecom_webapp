@@ -14,7 +14,7 @@ const createOrderSchema = z.object({
   shippingCity: z.string().trim().min(2).max(80),
   shippingPostalCode: z.string().trim().min(3).max(20),
   shippingCountry: z.string().trim().min(2).max(80),
-  paymentMethod: z.enum(['Credit / Debit Card', 'UPI Instant Pay', 'Cash on Delivery']),
+  paymentMethod: z.enum(['UPI (GPay / PhonePe / Paytm)', 'Credit / Debit Card', 'Cash on Delivery']),
   items: z
     .array(
       z.object({

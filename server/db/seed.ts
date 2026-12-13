@@ -21,7 +21,7 @@ export const SEED_PRODUCTS: SeedProduct[] = [
     description:
       'Reference-grade wireless over-ear headphones featuring adaptive active noise cancellation, 40mm planar drivers, and 45-hour battery life.',
     category: 'Audio',
-    price: 249.0,
+    price: 14999.0,
     stock: 24,
     image_url: '/images/headphones.svg',
     featured: true
@@ -33,7 +33,7 @@ export const SEED_PRODUCTS: SeedProduct[] = [
     description:
       '360-degree spatial Bluetooth speaker with anodized aluminum grille, IP67 waterproofing, and USB-C fast charging.',
     category: 'Audio',
-    price: 129.0,
+    price: 7499.0,
     stock: 18,
     image_url: '/images/speaker.svg',
     featured: false
@@ -45,7 +45,7 @@ export const SEED_PRODUCTS: SeedProduct[] = [
     description:
       'Gasket-mounted aluminum mechanical keyboard with hot-swappable tactile switches, PBT keycaps, and tri-mode wireless connectivity.',
     category: 'Workspace',
-    price: 179.0,
+    price: 9999.0,
     stock: 15,
     image_url: '/images/keyboard.svg',
     featured: true
@@ -57,7 +57,7 @@ export const SEED_PRODUCTS: SeedProduct[] = [
     description:
       'Ergonomic magnesium-alloy mouse with 26,000 DPI optical sensor, magnetic charging dock, and silent micro-switches.',
     category: 'Workspace',
-    price: 94.0,
+    price: 4999.0,
     stock: 32,
     image_url: '/images/mouse.svg',
     featured: false
@@ -69,7 +69,7 @@ export const SEED_PRODUCTS: SeedProduct[] = [
     description:
       'Asymmetric optical LED bar that illuminates your workspace without screen glare, paired with a wireless rotary dimmer puck.',
     category: 'Workspace',
-    price: 79.0,
+    price: 3499.0,
     stock: 21,
     image_url: '/images/lightbar.svg',
     featured: false
@@ -81,7 +81,7 @@ export const SEED_PRODUCTS: SeedProduct[] = [
     description:
       'AMOLED titanium smartwatch with dual-band GPS, continuous heart-rate variability tracking, and 10-day battery endurance.',
     category: 'Wearables',
-    price: 319.0,
+    price: 18999.0,
     stock: 11,
     image_url: '/images/watch.svg',
     featured: true
@@ -93,7 +93,7 @@ export const SEED_PRODUCTS: SeedProduct[] = [
     description:
       'Ultra-lightweight sleep and recovery tracker crafted from Grade-5 titanium with 7-day charge and 100m water resistance.',
     category: 'Wearables',
-    price: 229.0,
+    price: 12999.0,
     stock: 7,
     image_url: '/images/ring.svg',
     featured: false
@@ -105,7 +105,7 @@ export const SEED_PRODUCTS: SeedProduct[] = [
     description:
       'Compact 4-port USB-C GaN desktop power hub capable of simultaneously fast-charging a laptop, tablet, and phone.',
     category: 'Accessories',
-    price: 89.0,
+    price: 4499.0,
     stock: 40,
     image_url: '/images/charger.svg',
     featured: true
@@ -117,7 +117,7 @@ export const SEED_PRODUCTS: SeedProduct[] = [
     description:
       'Padded 14-inch laptop sleeve crafted from full-grain vegetable-tanned leather and merino felt with magnetic accessory pocket.',
     category: 'Accessories',
-    price: 68.0,
+    price: 2999.0,
     stock: 27,
     image_url: '/images/sleeve.svg',
     featured: false
@@ -129,7 +129,7 @@ export const SEED_PRODUCTS: SeedProduct[] = [
     description:
       'CNC-machined dock delivering dual 4K60 HDMI, 2.5Gb Ethernet, SD UHS-II reader, and 100W power delivery over one cable.',
     category: 'Accessories',
-    price: 149.0,
+    price: 8499.0,
     stock: 4,
     image_url: '/images/hub.svg',
     featured: false
@@ -203,7 +203,7 @@ export async function seedDatabase(db: DatabaseClient): Promise<void> {
       const item1 = p1.rows[0];
       const item2 = p2.rows[0];
       const subtotal = Number(item1.price) + Number(item2.price);
-      const tax = Number((subtotal * 0.08).toFixed(2));
+      const tax = Number((subtotal * 0.18).toFixed(2));
       const shippingFee = 0;
       const total = Number((subtotal + tax + shippingFee).toFixed(2));
 
@@ -214,8 +214,8 @@ export async function seedDatabase(db: DatabaseClient): Promise<void> {
            shipping_city, shipping_postal_code, shipping_country, payment_method, tracking_number
          ) VALUES (
            'ORD-2026-1001', $1, 'shipped', $2, $3, $4, $5,
-           'Alex Rivera', 'alex@novamart.local', '+1-555-0148', '742 Evergreen Terrace, Apt 4B',
-           'Austin', '78701', 'United States', 'Card ending 4242', 'TRK-NV-8849201'
+           'Alex Rivera', 'alex@novamart.local', '+91-98765-43210', '42, 100 Feet Road, Indiranagar',
+           'Bengaluru', '560038', 'India', 'Credit / Debit Card', 'TRK-NV-8849201'
          ) RETURNING id`,
         [customerId, subtotal, tax, shippingFee, total]
       );
@@ -232,8 +232,8 @@ export async function seedDatabase(db: DatabaseClient): Promise<void> {
          VALUES
            ($1, 'pending', 'Order placed via online checkout.', $2),
            ($1, 'confirmed', 'Payment verified and inventory reserved.', $3),
-           ($1, 'packed', 'Items inspected and sealed at Austin fulfillment center.', $3),
-           ($1, 'shipped', 'Handed off to NovaExpress courier (Tracking: TRK-NV-8849201).', $3)`,
+           ($1, 'packed', 'Items inspected and sealed at Bengaluru fulfillment center.', $3),
+           ($1, 'shipped', 'Handed off to BlueDart NovaExpress courier (Tracking: TRK-NV-8849201).', $3)`,
         [ord1Id, customerId, adminId]
       );
     }
@@ -241,7 +241,7 @@ export async function seedDatabase(db: DatabaseClient): Promise<void> {
     if (p3.rows[0]) {
       const item3 = p3.rows[0];
       const subtotal = Number(item3.price);
-      const tax = Number((subtotal * 0.08).toFixed(2));
+      const tax = Number((subtotal * 0.18).toFixed(2));
       const shippingFee = 0;
       const total = Number((subtotal + tax + shippingFee).toFixed(2));
 
@@ -252,8 +252,8 @@ export async function seedDatabase(db: DatabaseClient): Promise<void> {
            shipping_city, shipping_postal_code, shipping_country, payment_method, tracking_number
          ) VALUES (
            'ORD-2026-1000', $1, 'delivered', $2, $3, $4, $5,
-           'Alex Rivera', 'alex@novamart.local', '+1-555-0148', '742 Evergreen Terrace, Apt 4B',
-           'Austin', '78701', 'United States', 'UPI Instant Pay', 'TRK-NV-7710452'
+           'Alex Rivera', 'alex@novamart.local', '+91-98765-43210', '42, 100 Feet Road, Indiranagar',
+           'Bengaluru', '560038', 'India', 'UPI (GPay / PhonePe / Paytm)', 'TRK-NV-7710452'
          ) RETURNING id`,
         [customerId, subtotal, tax, shippingFee, total]
       );

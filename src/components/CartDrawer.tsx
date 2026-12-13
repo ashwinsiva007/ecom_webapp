@@ -1,4 +1,5 @@
 import { ArrowRight, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
+import { formatINR } from '../lib/currency';
 import type { CartItem, CartSummary } from '../types';
 
 interface CartDrawerProps {
@@ -22,7 +23,7 @@ export function CartDrawer({
 }: CartDrawerProps) {
   if (!open) return null;
 
-  const freeShippingTarget = 150;
+  const freeShippingTarget = 2999;
   const remainingForFreeShipping = Math.max(0, freeShippingTarget - summary.subtotal);
   const progressPct = Math.min(100, (summary.subtotal / freeShippingTarget) * 100);
 
@@ -47,7 +48,7 @@ export function CartDrawer({
             <p className="text-xs font-medium text-slate-600">
               {remainingForFreeShipping === 0
                 ? 'Unlocked: Free Express Shipping!'
-                : `Add $${remainingForFreeShipping.toFixed(2)} more for Free Express Shipping`}
+                : `Add ${formatINR(remainingForFreeShipping)} more for Free Express Shipping`}
             </p>
             <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
               <div
@@ -81,7 +82,7 @@ export function CartDrawer({
                     <div className="flex items-start justify-between gap-2">
                       <div>
                         <h3 className="text-sm font-semibold text-slate-900 line-clamp-1">{item.name}</h3>
-                        <p className="text-xs text-slate-500">${item.price.toFixed(2)} each</p>
+                        <p className="text-xs text-slate-500">{formatINR(item.price)} each</p>
                       </div>
                       <button
                         onClick={() => onRemoveItem(item.productId)}
@@ -112,7 +113,7 @@ export function CartDrawer({
                         </button>
                       </div>
                       <span className="text-sm font-bold text-slate-900">
-                        ${(item.price * item.quantity).toFixed(2)}
+                        {formatINR(item.price * item.quantity)}
                       </span>
                     </div>
                   </div>
@@ -127,19 +128,19 @@ export function CartDrawer({
             <div className="space-y-1.5 text-sm">
               <div className="flex justify-between text-slate-600">
                 <span>Subtotal</span>
-                <span>${summary.subtotal.toFixed(2)}</span>
+                <span>{formatINR(summary.subtotal)}</span>
               </div>
               <div className="flex justify-between text-slate-600">
-                <span>Estimated Tax (8%)</span>
-                <span>${summary.tax.toFixed(2)}</span>
+                <span>GST (18%)</span>
+                <span>{formatINR(summary.tax)}</span>
               </div>
               <div className="flex justify-between text-slate-600">
                 <span>Shipping</span>
-                <span>{summary.shippingFee === 0 ? 'FREE' : `$${summary.shippingFee.toFixed(2)}`}</span>
+                <span>{summary.shippingFee === 0 ? 'FREE' : formatINR(summary.shippingFee)}</span>
               </div>
               <div className="flex justify-between border-t border-slate-200 pt-2 text-base font-bold text-slate-900">
                 <span>Total</span>
-                <span>${summary.total.toFixed(2)}</span>
+                <span>{formatINR(summary.total)}</span>
               </div>
             </div>
 

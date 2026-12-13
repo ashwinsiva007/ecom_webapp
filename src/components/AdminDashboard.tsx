@@ -2,7 +2,6 @@ import { useEffect, useState, type FormEvent } from 'react';
 import {
   AlertTriangle,
   Box,
-  DollarSign,
   Edit3,
   Plus,
   Search,
@@ -13,6 +12,7 @@ import {
   X
 } from 'lucide-react';
 import { api } from '../lib/api';
+import { formatINR } from '../lib/currency';
 import type { AdminStats, Order, OrderStatus, Product } from '../types';
 import { statusBadgeClass } from './OrdersView';
 
@@ -89,7 +89,7 @@ export function AdminDashboard({ onCatalogChanged }: AdminDashboardProps) {
       name: '',
       description: '',
       category: 'Workspace',
-      price: 99,
+      price: 1999,
       stock: 15,
       image_url: '/images/hub.svg',
       featured: false,
@@ -215,9 +215,9 @@ export function AdminDashboard({ onCatalogChanged }: AdminDashboardProps) {
           <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
             <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
               <span>Total Revenue</span>
-              <DollarSign className="h-4 w-4 text-emerald-600" />
+              <span className="text-sm font-bold text-emerald-600">₹</span>
             </div>
-            <div className="mt-2 text-2xl font-bold text-slate-900">${stats.totalRevenue.toFixed(2)}</div>
+            <div className="mt-2 text-2xl font-bold text-slate-900">{formatINR(stats.totalRevenue)}</div>
             <div className="mt-1 text-xs text-slate-500">{stats.totalOrders} total orders</div>
           </div>
 
@@ -343,7 +343,7 @@ export function AdminDashboard({ onCatalogChanged }: AdminDashboardProps) {
                   </td>
                   <td className="px-4 py-3 font-mono text-xs text-slate-600">{prod.sku}</td>
                   <td className="px-4 py-3 text-slate-600">{prod.category}</td>
-                  <td className="px-4 py-3 font-semibold text-slate-900">${prod.price.toFixed(2)}</td>
+                  <td className="px-4 py-3 font-semibold text-slate-900">{formatINR(prod.price)}</td>
                   <td className="px-4 py-3">
                     <span
                       className={`font-semibold ${
@@ -416,7 +416,7 @@ export function AdminDashboard({ onCatalogChanged }: AdminDashboardProps) {
                     <div className="font-medium text-slate-900">{ord.shipping_name}</div>
                     <div className="text-xs text-slate-500">{ord.shipping_email}</div>
                   </td>
-                  <td className="px-4 py-3 font-semibold text-slate-900">${ord.total.toFixed(2)}</td>
+                  <td className="px-4 py-3 font-semibold text-slate-900">{formatINR(ord.total)}</td>
                   <td className="px-4 py-3">
                     <span
                       className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold capitalize ${statusBadgeClass(
@@ -508,7 +508,7 @@ export function AdminDashboard({ onCatalogChanged }: AdminDashboardProps) {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-600">Price ($)</label>
+                  <label className="mb-1 block text-xs font-semibold text-slate-600">Price (₹ INR)</label>
                   <input
                     type="number"
                     step="0.01"
@@ -606,8 +606,8 @@ export function AdminDashboard({ onCatalogChanged }: AdminDashboardProps) {
               Update Order <span className="font-mono text-indigo-600">{managingOrder.order_number}</span>
             </h2>
             <p className="mt-1 text-xs text-slate-500">
-              Customer: {managingOrder.shipping_name} ({managingOrder.shipping_email}) &middot; Total: $
-              {managingOrder.total.toFixed(2)}
+              Customer: {managingOrder.shipping_name} ({managingOrder.shipping_email}) &middot; Total:{' '}
+              {formatINR(managingOrder.total)}
             </p>
 
             <form onSubmit={handleUpdateOrderStatus} className="mt-4 space-y-3.5 text-sm">

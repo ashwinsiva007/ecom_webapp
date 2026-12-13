@@ -5,7 +5,7 @@ A full-stack E-Commerce Web Application with a product catalog, persistent shopp
 ## Features
 
 - **Product Catalog & Storefront**: Category filtering, live search, sorting (`featured`, `price_asc`, `price_desc`, `newest`, `name_asc`), real-time stock indicators, and quick-view product details.
-- **Shopping Cart & Atomic Checkout**: Guest cart (persisted in `localStorage` and merged automatically upon login) + PostgreSQL-backed user cart, free shipping threshold ($150+), tax calculation, shipping/payment capture, and transactional stock reservation (`FOR UPDATE` + atomic decrement).
+- **Shopping Cart & Atomic Checkout**: Guest cart (persisted in `localStorage` and merged automatically upon login) + PostgreSQL-backed user cart, Indian Rupee (`₹ INR`) pricing, free shipping threshold (`₹2,999+`), 18% GST calculation, UPI / Card / Cash on Delivery checkout, and transactional stock reservation (`FOR UPDATE` + atomic decrement).
 - **Authentication & Role-Based Access Control (RBAC)**: JWT-based authentication (`httpOnly` cookie + Bearer token) with `bcryptjs` password hashing and `user` / `admin` roles enforced by Express middleware.
 - **Order Tracking**: Customer "My Orders" history, public/authenticated order tracker (`/api/orders/track/:orderNumber`), visual 5-stage fulfillment stepper (`pending` → `confirmed` → `packed` → `shipped` → `delivered`), tracking numbers, and timestamped audit history (`order_status_history`).
 - **Admin Console**: KPI metrics, full Product Management CRUD (with automatic archiving if referenced by past orders), and Order Management (status transitions, tracking number assignment, and stock restoration on cancellation).

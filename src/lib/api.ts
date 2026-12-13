@@ -135,7 +135,7 @@ export const api = {
     shippingCity: string;
     shippingPostalCode: string;
     shippingCountry: string;
-    paymentMethod: 'Credit / Debit Card' | 'UPI Instant Pay' | 'Cash on Delivery';
+    paymentMethod: 'UPI (GPay / PhonePe / Paytm)' | 'Credit / Debit Card' | 'Cash on Delivery';
   }) =>
     apiFetch<{ order: Order }>('/api/orders', {
       method: 'POST',

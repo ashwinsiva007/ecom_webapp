@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Check, Eye, Package, Search, ShoppingCart, Sparkles, X } from 'lucide-react';
+import { formatINR } from '../lib/currency';
 import type { CategorySummary, Product } from '../types';
 
 interface StorefrontProps {
@@ -49,7 +50,7 @@ export function Storefront({
             Elevate your everyday setup with precision hardware.
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
-            Browse real-time inventory backed by PostgreSQL, enjoy instant cart syncing, and track every step of your delivery from checkout to doorstep. Free shipping on orders over $150.
+            Browse real-time inventory backed by PostgreSQL, enjoy instant cart syncing, and track every step of your delivery from checkout to doorstep. Free shipping on orders over ₹2,999.
           </p>
         </div>
         <div className="pointer-events-none absolute -right-12 -top-12 h-64 w-64 rounded-full bg-sky-500/20 blur-3xl" />
@@ -164,7 +165,7 @@ export function Storefront({
                   <div className="flex items-start justify-between gap-2">
                     <h3 className="text-base font-bold text-slate-900 line-clamp-1">{product.name}</h3>
                     <span className="shrink-0 text-base font-bold text-indigo-600">
-                      ${product.price.toFixed(2)}
+                      {formatINR(product.price)}
                     </span>
                   </div>
                   <p className="mt-1.5 flex-1 text-sm text-slate-600 line-clamp-2">{product.description}</p>
@@ -242,7 +243,7 @@ export function Storefront({
                   <h2 className="mt-2.5 text-xl font-bold text-slate-900">{inspectProduct.name}</h2>
                   <p className="mt-1 text-xs font-medium text-slate-400">SKU: {inspectProduct.sku}</p>
                   <p className="mt-3 text-2xl font-bold text-indigo-600">
-                    ${inspectProduct.price.toFixed(2)}
+                    {formatINR(inspectProduct.price)}
                   </p>
                   <p className="mt-3 text-sm leading-relaxed text-slate-600">{inspectProduct.description}</p>
                 </div>

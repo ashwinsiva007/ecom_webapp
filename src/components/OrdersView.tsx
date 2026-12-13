@@ -9,6 +9,7 @@ import {
   XCircle
 } from 'lucide-react';
 import { api } from '../lib/api';
+import { formatINR } from '../lib/currency';
 import type { Order, OrderStatus, User } from '../types';
 
 const STEPS: Array<{ status: OrderStatus; label: string }> = [
@@ -74,7 +75,7 @@ export function OrderTimelineCard({
 
         <div className="text-right">
           <div className="text-xs text-slate-500">Order Total</div>
-          <div className="text-xl font-bold text-slate-900">${order.total.toFixed(2)}</div>
+          <div className="text-xl font-bold text-slate-900">{formatINR(order.total)}</div>
           {canCancel && (
             <button
               disabled={cancelling}
@@ -161,11 +162,11 @@ export function OrderTimelineCard({
                   <div>
                     <div className="font-semibold text-slate-900">{item.product_name}</div>
                     <div className="text-xs text-slate-500">
-                      {item.quantity} &times; ${item.unit_price.toFixed(2)} ({item.product_sku})
+                      {item.quantity} &times; {formatINR(item.unit_price)} ({item.product_sku})
                     </div>
                   </div>
                 </div>
-                <span className="font-semibold text-slate-900">${item.line_total.toFixed(2)}</span>
+                <span className="font-semibold text-slate-900">{formatINR(item.line_total)}</span>
               </div>
             ))}
           </div>
@@ -409,7 +410,7 @@ export function OrdersView({ mode, user, initialTrackOrderNumber, onRequireAuth 
                   </div>
                   <div className="mt-2 flex items-center justify-between text-xs text-slate-500">
                     <span>{new Date(ord.created_at).toLocaleDateString()}</span>
-                    <span className="font-semibold text-slate-900">${ord.total.toFixed(2)}</span>
+                    <span className="font-semibold text-slate-900">{formatINR(ord.total)}</span>
                   </div>
                 </button>
               );

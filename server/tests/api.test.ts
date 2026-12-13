@@ -143,10 +143,10 @@ describe('NovaMart E-Commerce API & PostgreSQL Integration Tests', () => {
 
     const updated = await request('PUT', `/api/products/${createdProductId}`, {
       token: adminToken,
-      body: { price: 49.5, stock: 12 }
+      body: { price: 2499, stock: 12 }
     });
     assert.equal(updated.status, 200);
-    assert.equal(updated.data.product.price, 49.5);
+    assert.equal(updated.data.product.price, 2499);
     assert.equal(updated.data.product.stock, 12);
 
     const deleted = await request('DELETE', `/api/products/${createdProductId}`, {
@@ -183,12 +183,12 @@ describe('NovaMart E-Commerce API & PostgreSQL Integration Tests', () => {
       body: {
         shippingName: 'Taylor QA',
         shippingEmail: 'taylor@example.com',
-        shippingPhone: '555-0102',
-        shippingAddress: '100 Main St',
-        shippingCity: 'Austin',
-        shippingPostalCode: '78701',
-        shippingCountry: 'USA',
-        paymentMethod: 'Credit / Debit Card'
+        shippingPhone: '+91-98765-43210',
+        shippingAddress: '100 MG Road',
+        shippingCity: 'Bengaluru',
+        shippingPostalCode: '560001',
+        shippingCountry: 'India',
+        paymentMethod: 'UPI (GPay / PhonePe / Paytm)'
       }
     });
     assert.equal(checkout.status, 201);

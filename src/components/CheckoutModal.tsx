@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { CheckCircle2, CreditCard, Lock, Truck, X } from 'lucide-react';
 import { api } from '../lib/api';
+import { formatINR } from '../lib/currency';
 import type { CartItem, CartSummary, Order, User } from '../types';
 
 interface CheckoutModalProps {
@@ -26,14 +27,14 @@ export function CheckoutModal({
 }: CheckoutModalProps) {
   const [shippingName, setShippingName] = useState(user?.name || '');
   const [shippingEmail, setShippingEmail] = useState(user?.email || '');
-  const [shippingPhone, setShippingPhone] = useState('+1-555-0199');
-  const [shippingAddress, setShippingAddress] = useState('221B Innovation Way');
-  const [shippingCity, setShippingCity] = useState('Austin');
-  const [shippingPostalCode, setShippingPostalCode] = useState('78701');
-  const [shippingCountry, setShippingCountry] = useState('United States');
+  const [shippingPhone, setShippingPhone] = useState('+91-98765-43210');
+  const [shippingAddress, setShippingAddress] = useState('42, 100 Feet Road, Indiranagar');
+  const [shippingCity, setShippingCity] = useState('Bengaluru');
+  const [shippingPostalCode, setShippingPostalCode] = useState('560038');
+  const [shippingCountry, setShippingCountry] = useState('India');
   const [paymentMethod, setPaymentMethod] = useState<
-    'Credit / Debit Card' | 'UPI Instant Pay' | 'Cash on Delivery'
-  >('Credit / Debit Card');
+    'UPI (GPay / PhonePe / Paytm)' | 'Credit / Debit Card' | 'Cash on Delivery'
+  >('UPI (GPay / PhonePe / Paytm)');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [confirmedOrder, setConfirmedOrder] = useState<Order | null>(null);
@@ -96,7 +97,7 @@ export function CheckoutModal({
             </p>
             <p className="mt-2 text-sm text-slate-500">
               Inventory has been atomically reserved in PostgreSQL. Total charged:{' '}
-              <span className="font-semibold text-slate-900">${confirmedOrder.total.toFixed(2)}</span>
+              <span className="font-semibold text-slate-900">{formatINR(confirmedOrder.total)}</span>
             </p>
 
             <div className="mx-auto mt-6 max-w-md rounded-xl border border-slate-200 bg-slate-50 p-4 text-left text-sm">
@@ -224,7 +225,7 @@ export function CheckoutModal({
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-semibold text-slate-600">Postal Code</label>
+                    <label className="mb-1 block text-xs font-semibold text-slate-600">PIN Code</label>
                     <input
                       required
                       value={shippingPostalCode}
@@ -237,7 +238,7 @@ export function CheckoutModal({
                 <div>
                   <label className="mb-1.5 block text-xs font-semibold text-slate-600">Payment Method</label>
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-                    {(['Credit / Debit Card', 'UPI Instant Pay', 'Cash on Delivery'] as const).map((method) => (
+                    {(['UPI (GPay / PhonePe / Paytm)', 'Credit / Debit Card', 'Cash on Delivery'] as const).map((method) => (
                       <button
                         key={method}
                         type="button"
@@ -260,7 +261,7 @@ export function CheckoutModal({
                   disabled={loading || items.length === 0}
                   className="w-full rounded-xl bg-indigo-600 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:opacity-50 cursor-pointer"
                 >
-                  {loading ? 'Processing Order...' : `Place Order ($${summary.total.toFixed(2)})`}
+                  {loading ? 'Processing Order...' : `Place Order (${formatINR(summary.total)})`}
                 </button>
               </form>
 
@@ -274,7 +275,7 @@ export function CheckoutModal({
                         <span className="block text-slate-500">Qty: {item.quantity}</span>
                       </div>
                       <span className="font-semibold text-slate-900">
-                        ${(item.price * item.quantity).toFixed(2)}
+                        {formatINR(item.price * item.quantity)}
                       </span>
                     </div>
                   ))}
@@ -282,19 +283,19 @@ export function CheckoutModal({
                 <div className="mt-4 space-y-1.5 border-t border-slate-200 pt-3 text-xs">
                   <div className="flex justify-between text-slate-600">
                     <span>Subtotal</span>
-                    <span>${summary.subtotal.toFixed(2)}</span>
+                    <span>{formatINR(summary.subtotal)}</span>
                   </div>
                   <div className="flex justify-between text-slate-600">
-                    <span>Tax (8%)</span>
-                    <span>${summary.tax.toFixed(2)}</span>
+                    <span>GST (18%)</span>
+                    <span>{formatINR(summary.tax)}</span>
                   </div>
                   <div className="flex justify-between text-slate-600">
                     <span>Shipping</span>
-                    <span>{summary.shippingFee === 0 ? 'FREE' : `$${summary.shippingFee.toFixed(2)}`}</span>
+                    <span>{summary.shippingFee === 0 ? 'FREE' : formatINR(summary.shippingFee)}</span>
                   </div>
                   <div className="flex justify-between border-t border-slate-200 pt-2 text-sm font-bold text-slate-900">
                     <span>Total</span>
-                    <span>${summary.total.toFixed(2)}</span>
+                    <span>{formatINR(summary.total)}</span>
                   </div>
                 </div>
               </div>

@@ -14,8 +14,8 @@ const GUEST_CART_KEY = 'novamart_guest_cart';
 
 function computeSummary(items: CartItem[]): CartSummary {
   const subtotal = Number(items.reduce((sum, i) => sum + i.price * i.quantity, 0).toFixed(2));
-  const tax = Number((subtotal * 0.08).toFixed(2));
-  const shippingFee = subtotal === 0 || subtotal >= 150 ? 0 : 9.99;
+  const tax = Number((subtotal * 0.18).toFixed(2));
+  const shippingFee = subtotal === 0 || subtotal >= 2999 ? 0 : 99;
   const total = Number((subtotal + tax + shippingFee).toFixed(2));
   const itemCount = items.reduce((sum, i) => sum + i.quantity, 0);
   return { itemCount, subtotal, tax, shippingFee, total };

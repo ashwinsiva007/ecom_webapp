@@ -26,8 +26,8 @@ export function calculateTotals(items: Array<{ price: number; quantity: number }
   const subtotal = Number(
     items.reduce((sum, item) => sum + item.price * item.quantity, 0).toFixed(2)
   );
-  const tax = Number((subtotal * 0.08).toFixed(2));
-  const shippingFee = subtotal === 0 || subtotal >= 150 ? 0 : 9.99;
+  const tax = Number((subtotal * 0.18).toFixed(2));
+  const shippingFee = subtotal === 0 || subtotal >= 2999 ? 0 : 99;
   const total = Number((subtotal + tax + shippingFee).toFixed(2));
   const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
   return { itemCount, subtotal, tax, shippingFee, total };
